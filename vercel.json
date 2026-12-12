@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/:page(metricas|framework|roles|guardados|usuario)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/metricas/user-retention-rate",
+      "destination": "/index.html"
+    }
+  ]
+}
