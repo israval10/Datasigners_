@@ -3,6 +3,8 @@ export const GOOGLE_HEART = 'https://research.google/pubs/measuring-the-user-exp
 const USABILITY = 'https://www.nngroup.com/articles/usability-metrics/'
 const PRODUCT = 'https://www.amplitude.com/blog/product-metrics-guide'
 
+export const featuredMetricId = 'user-retention-rate'
+
 export const metrics = [
   {
     id: 'customer-satisfaction',

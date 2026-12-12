@@ -1,6 +1,6 @@
 import './styles.css'
 import { dimensions, roles } from './content.js'
-import { metrics } from './metrics.js'
+import { featuredMetricId, metrics } from './metrics.js'
 import {
   bookmarkControl, catalogResults, catalogView, constructionView, detailPanel,
   detailView, footer, frameworkPanel, frameworkView, header, homeView, metricSections,
@@ -11,6 +11,7 @@ const app = document.querySelector('#app')
 const notice = document.querySelector('#notice')
 const storageKey = 'datasigners:guardados:v1'
 const metricById = new Map(metrics.map(metric => [metric.id, metric]))
+const catalogMetrics = [metricById.get(featuredMetricId), ...metrics.filter(metric => metric.id !== featuredMetricId)]
 const roleById = new Map(roles.map(role => [role.id, role]))
 const saved = restoreSaved()
 const titles = {
@@ -67,7 +68,7 @@ function updateCatalog(values = readCatalogValues()) {
   const search = normalize(values.q || '')
   const words = search ? search.split(' ') : []
   const role = roleById.get(values.rol)
-  const matches = metrics.filter(metric => {
+  const matches = catalogMetrics.filter(metric => {
     if (values.categoria && !metric.categories.includes(values.categoria)) return false
     if (role && !role.metrics.includes(metric.id)) return false
 

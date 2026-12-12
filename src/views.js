@@ -1,5 +1,5 @@
 import { dimensions, roles, retentionContent, retentionCases, retentionBooks, retentionExamples } from './content.js'
-import { GOOGLE_HEART } from './metrics.js'
+import { featuredMetricId, GOOGLE_HEART } from './metrics.js'
 
 const ASSETS = import.meta.env.BASE_URL + 'assets/'
 const navigation = [
@@ -185,9 +185,13 @@ function cover(metric, mode = 'card') {
 }
 
 export function metricCard(metric, saved, values = {}, mode = 'card') {
-  const href = escapeHtml(url('/metricas/' + metric.id, values))
-  return `<article class="metric-card">
-    <a class="metric-cover-link" href="${href}" tabindex="-1" aria-hidden="true">${cover(metric, mode)}</a>
+  const featured = metric.id === featuredMetricId
+  const href = featured ? escapeHtml(url('/metricas/' + metric.id, values)) : ''
+  const featuredClass = featured ? ' metric-card--featured' : ''
+  const artwork = cover(metric, mode)
+  const actionLabel = `Más info<span class="sr-only"> sobre ${escapeHtml(metric.title)}</span>`
+  return `<article class="metric-card${featuredClass}">
+    ${featured ? `<a class="metric-cover-link" href="${href}" tabindex="-1" aria-hidden="true">${artwork}</a>` : artwork}
     <div class="metric-card__body">
       <div class="metric-card__header">
         <div>
@@ -199,7 +203,9 @@ export function metricCard(metric, saved, values = {}, mode = 'card') {
       <p class="metric-card__description">${escapeHtml(metric.description)}</p>
       <div class="metric-card__actions">
         <div class="badges">${metric.categories.map(badge).join('')}</div>
-        <a class="metric-action" href="${href}">Más info<span class="sr-only"> sobre ${escapeHtml(metric.title)}</span></a>
+        ${featured
+          ? `<a class="metric-action" href="${href}">${actionLabel}</a>`
+          : `<button type="button" class="metric-action" disabled>${actionLabel}</button>`}
       </div>
     </div>
   </article>`
