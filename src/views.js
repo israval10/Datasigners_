@@ -69,7 +69,10 @@ export function footer() {
     <div class="footer-inner wrap">
       <div class="footer-row">
         <nav class="footer-links" aria-label="Pie de página">
-          <ul>${navigation.map(([path, , label]) => `<li><a href="${path}">${label}</a></li>`).join('')}</ul>
+          <ul>
+            ${navigation.map(([path, , label]) => `<li><a href="${path}">${label}</a></li>`).join('')}
+            <li><a href="/#quienes-somos">Quiénes somos</a></li>
+          </ul>
           <ul>
             <li><a href="/usuario">Usuario</a></li>
             <li><a href="/guardados">Guardados</a></li>
@@ -138,14 +141,28 @@ export function homeView() {
     </section>
     <section class="explore" aria-labelledby="explore-title">
       <h2 id="explore-title">Escoge cómo empezar a explorar:</h2>
-      ${cards.map(([href, title, description, art], index) => `<article class="explore-row ${index === 1 ? 'explore-row--reverse' : ''}">
-        <div class="explore-copy">
-          <h3>${title}</h3>
-          <p>${description}</p>
-          ${more(href, '', `Descubre más<span class="sr-only"> sobre ${title}</span>`)}
-        </div>
-        ${art}
-      </article>`).join('')}
+      <div class="explore-grid">
+        ${cards.map(([href, title, description, art]) => `<article class="explore-card">
+          <div class="explore-copy">
+            <h3>${title}</h3>
+            <p>${description}</p>
+            ${more(href, '', `Descubre más<span class="sr-only"> sobre ${title}</span>`)}
+          </div>
+          ${art}
+        </article>`).join('')}
+      </div>
+    </section>
+    <section class="about-project" id="quienes-somos" aria-labelledby="about-project-title" tabindex="-1">
+      <div class="about-project__copy">
+        <h2 id="about-project-title">Quiénes somos</h2>
+        <p>Data.signers es una plataforma educativa y de consulta sobre métricas de experiencia de usuario (UX). Nació como un proyecto académico en la Universidad de Lima para reunir información que suele estar dispersa y facilitar su aplicación al diseño de productos digitales.</p>
+        <p>Con recursos visuales y ejemplos prácticos, busca capacitar a estudiantes, profesionales del diseño y equipos de producto para que puedan elegir qué medir, interpretar los resultados y fundamentar sus decisiones con datos.</p>
+      </div>
+      <div class="about-project__author">
+        ${img('about-israel-valencia.webp', { className: 'about-project__portrait' })}
+        <h3>Israel Valencia</h3>
+        <p>Bachiller en Comunicación y creador de Data.signers.</p>
+      </div>
     </section>
   </div>`
 }
