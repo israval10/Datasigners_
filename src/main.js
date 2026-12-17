@@ -70,7 +70,7 @@ function updateCatalog(values = readCatalogValues()) {
   const role = roleById.get(values.rol)
   const matches = catalogMetrics.filter(metric => {
     if (values.categoria && !metric.categories.includes(values.categoria)) return false
-    if (role && !role.metrics.includes(metric.id)) return false
+    if (role && !metric.teams.some(team => role.teams.includes(team))) return false
 
     const categoryNames = metric.categories.map(key => dimensions[key].name)
     const fields = [metric.title, metric.es, metric.description, ...categoryNames].map(normalize)
@@ -81,7 +81,10 @@ function updateCatalog(values = readCatalogValues()) {
   document.querySelector('#result-count').textContent = matches.length === 1 ? '1 métrica' : matches.length + ' métricas'
   const roleFilter = document.querySelector('#role-filter')
   roleFilter.hidden = !role
-  document.querySelector('#role-label').textContent = role ? 'Métricas para ' + role.name : ''
+  document.querySelector('#role-label').textContent = role ? 'Métricas útiles para un ' + role.name : ''
+  document.querySelectorAll('[data-role-filter]').forEach(button => {
+    button.setAttribute('aria-pressed', button.dataset.roleFilter === values.rol)
+  })
   document.querySelectorAll('[data-filter]').forEach(button => {
     const current = button.dataset.filter === (values.categoria || 'todas')
     button.setAttribute('aria-pressed', current && (button.dataset.filter !== 'todas' || !role))
@@ -239,6 +242,10 @@ app.addEventListener('click', event => {
   }
   if (control.dataset.tab) {
     selectTab(control)
+    return
+  }
+  if (control.dataset.roleFilter) {
+    changeCatalog({ ...readCatalogValues(), rol: control.dataset.roleFilter })
     return
   }
   if (control.dataset.filter) {

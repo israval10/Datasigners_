@@ -274,6 +274,10 @@ export function catalogView(values) {
       </form>
     </section>
     <div class="catalog-layout">
+      <div class="role-selector" role="group" aria-labelledby="role-selector-title">
+        <p id="role-selector-title">Filtrar por rol</p>
+        ${roles.map(item => `<button type="button" class="role-tag" data-role-filter="${item.id}" aria-pressed="${item.id === values.rol}">${item.name}</button>`).join('')}
+      </div>
       <aside class="filters" aria-label="Filtrar por dimensión HEART">
         ${Object.entries({ todas: { name: 'Explora todas' }, ...dimensions }).map(([key, dimension]) =>
           `<button type="button" class="filter ${key === 'todas' ? 'filter--all' : ''}" data-filter="${key}"
@@ -285,7 +289,7 @@ export function catalogView(values) {
       </aside>
       <section aria-label="Resultados">
         <div id="role-filter" class="role-filter" ${role ? '' : 'hidden'}>
-          <span id="role-label">${role ? 'Métricas para ' + role.name : ''}</span>
+          <span id="role-label">${role ? 'Métricas útiles para un ' + role.name : ''}</span>
           <button type="button" class="text-button" data-clear-role>Quitar filtro de rol</button>
         </div>
         <p class="sr-only" role="status" id="result-count"></p>
