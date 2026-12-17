@@ -117,7 +117,7 @@ function heartArtwork() {
 
 export function homeView() {
   const cards = [
-    ['/metricas', 'Métricas', 'Aprende sobre el mundo de los datos y traduce tus ideas a resultados.', artwork('home-metrics', 'home-metrics.webp')],
+    ['/metricas', 'Métricas', 'Aprende sobre el mundo de los datos y traduce tus ideas a resultados.', artwork('home-metrics', 'home-hero.webp')],
     ['/framework', 'Framework', 'Descubre cómo referentes como Google usan los datos para tomar decisiones de diseño.', heartArtwork()],
     ['/roles', 'Roles', 'Encuentra métricas relevantes para las tareas que realizas en el día a día y aprende a sustentar mejor tus decisiones.', artwork('roles', 'roles-hero.webp')],
   ]
@@ -130,7 +130,7 @@ export function homeView() {
       </div>
       <div class="home-hero__art" aria-hidden="true">
         ${img('home-hero-background.svg', { className: 'home-hero__background', eager: true })}
-        ${img('home-hero.webp', { className: 'home-hero__characters', eager: true })}
+        ${img('home-metrics.webp', { className: 'home-hero__characters', eager: true })}
       </div>
     </section>
     <section class="explore" aria-labelledby="explore-title">
@@ -285,7 +285,7 @@ export function frameworkView(active) {
   </div>`
 }
 
-export function frameworkPanel(key) {
+export function frameworkPanel(key, { animate = false } = {}) {
   const dimension = dimensions[key]
   const destination = url('/metricas', { categoria: key })
   const rows = [
@@ -294,7 +294,7 @@ export function frameworkPanel(key) {
     ['¿Por qué es importante?', dimension.why],
     ['Señales típicas', dimension.signals],
   ]
-  return `<div class="heart-content" style="--dimension:${dimension.color}">
+  return `<div class="heart-content${animate ? ' heart-content--enter' : ''}" style="--dimension:${dimension.color}">
     <h3 class="dimension-name">${dimension.name}</h3>
     <p class="dimension-summary">${dimension.summary}</p>
     ${more(destination, 'button', `Descubre más<span class="sr-only"> sobre métricas de ${dimension.name}</span>`)}

@@ -194,7 +194,7 @@ main:focus { outline: none; }
 .more-link.button img { filter: brightness(0); }
 .artwork { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; aspect-ratio: 644 / 488; border-radius: var(--radius); background: var(--surface); }
 .artwork__image { position: relative; z-index: 1; width: 92%; }
-.artwork--home-metrics .artwork__image { position: absolute; left: 5.59%; top: 22.6%; width: 88.82%; }
+.artwork--home-metrics .artwork__image { position: absolute; left: 10%; top: 22.6%; width: 80%; }
 .artwork--roles { background: var(--chrome); }
 .artwork--roles .artwork__image { align-self: end; width: 96%; margin-bottom: 3%; }
 .artwork--heart .artwork__image { width: 89%; }
@@ -384,6 +384,14 @@ main:focus { outline: none; }
 .heart-tabs button:hover { box-shadow: 0 0 0 3px var(--text); }
 .heart-panel { max-width: 1280px; margin-inline: auto; }
 .heart-content { display: grid; justify-items: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .heart-tabs button { transition: flex-grow 320ms ease, max-width 320ms ease; }
+  .heart-content--enter { animation: heart-content-enter 240ms ease-out; }
+}
+@keyframes heart-content-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .dimension-name { color: var(--dimension); text-transform: uppercase; font-size: clamp(2.35rem, 4.6vw, 4rem); text-align: center; }
 .dimension-summary { margin: 26px 0 28px; max-width: 42ch; font-size: clamp(1.05rem, 1.5vw, 1.4rem); text-align: center; }
 .heart-rows { display: grid; width: 100%; gap: 12px; margin-block: 32px 48px; }

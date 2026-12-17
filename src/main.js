@@ -140,14 +140,16 @@ function selectTab(tab) {
   const kind = list.dataset.tabs
   const key = tab.dataset.tab
 
-  for (const sibling of list.querySelectorAll('[role="tab"]')) {
-    sibling.setAttribute('aria-selected', sibling === tab)
-    sibling.tabIndex = sibling === tab ? 0 : -1
-  }
+  if (tab.getAttribute('aria-selected') !== 'true') {
+    for (const sibling of list.querySelectorAll('[role="tab"]')) {
+      sibling.setAttribute('aria-selected', sibling === tab)
+      sibling.tabIndex = sibling === tab ? 0 : -1
+    }
 
-  const panel = document.getElementById(tab.getAttribute('aria-controls'))
-  panel.setAttribute('aria-labelledby', tab.id)
-  panel.innerHTML = kind === 'heart' ? frameworkPanel(key) : detailPanel(currentMetric(), key)
+    const panel = document.getElementById(tab.getAttribute('aria-controls'))
+    panel.setAttribute('aria-labelledby', tab.id)
+    panel.innerHTML = kind === 'heart' ? frameworkPanel(key, { animate: true }) : detailPanel(currentMetric(), key)
+  }
 
   const locationUrl = new URL(location.href)
   locationUrl.searchParams.set(kind === 'heart' ? 'dimension' : 'seccion', key)
