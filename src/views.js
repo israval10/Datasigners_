@@ -120,9 +120,33 @@ function heartArtwork() {
 
 export function homeView() {
   const cards = [
-    ['/metricas', 'Métricas', 'Aprende sobre el mundo de los datos y traduce tus ideas a resultados.', artwork('home-metrics', 'home-hero.webp')],
-    ['/framework', 'Framework', 'Descubre cómo referentes como Google usan los datos para tomar decisiones de diseño.', heartArtwork()],
-    ['/roles', 'Roles', 'Encuentra métricas relevantes para las tareas que realizas en el día a día y aprende a sustentar mejor tus decisiones.', artwork('roles', 'roles-hero.webp')],
+    {
+      id: 'metricas',
+      title: 'Métricas',
+      description: 'Aprende sobre el mundo de los datos y traduce tus ideas a resultados.',
+      example: 'Si 30 de 100 personas vuelven a usar una app siete días después de su primera visita, la retención al día 7 es del 30 %.',
+      href: url('/metricas/user-retention-rate', { seccion: 'formula' }) + '#detail-panel',
+      action: 'Ver cómo se calcula la retención',
+      art: artwork('home-metrics', 'home-hero.webp'),
+    },
+    {
+      id: 'framework',
+      title: 'Framework',
+      description: 'Descubre cómo referentes como Google usan los datos para tomar decisiones de diseño.',
+      example: 'En HEART, la dimensión Éxito te ayuda a medir si las personas logran completar una tarea, como hacer una reserva.',
+      href: url('/framework', { dimension: 'exito' }) + '#dimension-title',
+      action: 'Explorar Éxito en HEART',
+      art: heartArtwork(),
+    },
+    {
+      id: 'roles',
+      title: 'Roles',
+      description: 'Encuentra métricas relevantes para las tareas que realizas en el día a día y aprende a sustentar mejor tus decisiones.',
+      example: 'En una prueba de usabilidad, un UX Designer registra cuánto tarda la gente en completar una reserva y en qué pasos comete errores.',
+      href: '/roles#role-ux',
+      action: 'Ver qué mide un UX Designer',
+      art: artwork('roles', 'roles-hero.webp'),
+    },
   ]
 
   return `<div class="wrap home">
@@ -132,6 +156,7 @@ export function homeView() {
         <div>
           <h1 id="home-title">Visualiza<br><span>la data</span> detrás<br>de tus<br><span>decisiones</span></h1>
           <p class="home-hero__subtitle">Conceptos complejos simplificados en patrones visuales que podrás aplicar en tu próximo proyecto.</p>
+          ${more('#explore-title', 'home-hero__explore-link', 'Explorar métricas, HEART y roles')}
         </div>
       </div>
       <div class="home-hero__art" aria-hidden="true">
@@ -140,13 +165,21 @@ export function homeView() {
       </div>
     </section>
     <section class="explore" aria-labelledby="explore-title">
-      <h2 id="explore-title">Escoge cómo empezar a explorar:</h2>
-      <div class="explore-grid">
-        ${cards.map(([href, title, description, art]) => `<article class="explore-card">
+      <h2 id="explore-title" tabindex="-1">Escoge cómo empezar a explorar:</h2>
+      <div class="explore-arrows" role="group" aria-label="Desplazar tarjetas">
+        <button type="button" class="explore-arrow" data-explore-scroll="previous" aria-controls="explore-cards" aria-label="Tarjeta anterior" aria-disabled="true">${img('arrow.svg')}</button>
+        <button type="button" class="explore-arrow" data-explore-scroll="next" aria-controls="explore-cards" aria-label="Tarjeta siguiente" aria-disabled="false">${img('arrow.svg')}</button>
+      </div>
+      <div class="explore-grid" id="explore-cards">
+        ${cards.map(({ id, title, description, example, href, action, art }) => `<article class="explore-card">
           <div class="explore-copy">
             <h3>${title}</h3>
-            <p>${description}</p>
-            ${more(href, '', `Descubre más<span class="sr-only"> sobre ${title}</span>`)}
+            <div class="explore-text" id="explore-text-${id}">
+              <p class="explore-description">${description}</p>
+              <p class="explore-example"><em>${example}</em></p>
+            </div>
+            <button type="button" class="text-button explore-example-toggle" data-explore-example aria-controls="explore-text-${id}" aria-pressed="false">Ver ejemplo<span class="sr-only"> de ${title}</span></button>
+            ${more(href, '', action)}
           </div>
           ${art}
         </article>`).join('')}
@@ -284,7 +317,7 @@ export function frameworkView(active) {
       ${artwork('heart', 'heart-hero.webp', true)}
     </section>
     <section class="dimension-section" aria-labelledby="dimension-title">
-      <h2 id="dimension-title">¡Conoce más sobre las dimensiones de HEART!</h2>
+      <h2 id="dimension-title" tabindex="-1">¡Conoce más sobre las dimensiones de HEART!</h2>
       <div class="heart-tabs" role="tablist" aria-labelledby="dimension-title" data-tabs="heart">
         ${keys.map(key => {
           const { name, color, icon, largeIcon = icon } = dimensions[key]
@@ -339,7 +372,7 @@ export function rolesView() {
       ${artwork('roles', 'roles-hero.webp', true)}
     </section>
     <section class="role-grid" aria-label="Roles profesionales">
-      ${roles.map(role => `<a class="role-card" href="${url('/metricas', { rol: role.id })}">
+      ${roles.map(role => `<a class="role-card" id="role-${role.id}" href="${url('/metricas', { rol: role.id })}">
         <div class="role-card__image">${img(role.image)}</div>
         <div class="role-card__body">
           <h2 lang="en">${role.name}</h2>

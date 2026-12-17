@@ -194,12 +194,43 @@ function setMenu(expanded) {
   document.querySelector('#main-nav').classList.toggle('nav-open', expanded)
 }
 
+function updateExploreArrows(grid) {
+  const previous = grid.parentElement.querySelector('[data-explore-scroll="previous"]')
+  const next = grid.parentElement.querySelector('[data-explore-scroll="next"]')
+  previous.setAttribute('aria-disabled', grid.scrollLeft <= 1)
+  next.setAttribute('aria-disabled', grid.scrollWidth - grid.clientWidth - grid.scrollLeft <= 1)
+}
+
+function scrollExploreCards(button) {
+  if (button.getAttribute('aria-disabled') === 'true') return
+
+  const grid = document.getElementById(button.getAttribute('aria-controls'))
+  const first = grid.firstElementChild
+  const max = grid.scrollWidth - grid.clientWidth
+  const stops = Array.from(grid.children, card => Math.min(card.offsetLeft - first.offsetLeft, max))
+  const destination = button.dataset.exploreScroll === 'previous'
+    ? stops.findLast(offset => offset < grid.scrollLeft - 1)
+    : stops.find(offset => offset > grid.scrollLeft + 1)
+  if (destination === undefined) return
+
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  grid.scrollTo({ left: destination, behavior })
+}
+
 app.addEventListener('click', event => {
   const control = event.target.closest('button, a[href]')
   if (!control) return
 
   if (control.matches('.menu-toggle')) {
     setMenu(control.getAttribute('aria-expanded') !== 'true')
+    return
+  }
+  if (control.dataset.exploreScroll) {
+    scrollExploreCards(control)
+    return
+  }
+  if (control.hasAttribute('data-explore-example')) {
+    control.setAttribute('aria-pressed', control.getAttribute('aria-pressed') !== 'true')
     return
   }
   if (control.dataset.bookmark) {
@@ -237,6 +268,15 @@ app.addEventListener('click', event => {
   if (next.href !== location.href) history.pushState(null, '', next)
   render({ focus: true })
   window.scrollTo({ top: 0, behavior: 'instant' })
+})
+
+app.addEventListener('scroll', event => {
+  if (event.target.id === 'explore-cards') updateExploreArrows(event.target)
+}, true)
+
+window.addEventListener('resize', () => {
+  const grid = document.getElementById('explore-cards')
+  if (grid) updateExploreArrows(grid)
 })
 
 app.addEventListener('input', event => {
