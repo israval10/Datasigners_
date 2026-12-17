@@ -330,9 +330,10 @@ main:focus { outline: none; }
 .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; }
 .metric-card { display: flex; flex-direction: column; min-width: 0; border-radius: var(--radius); background: var(--surface); transition: box-shadow .3s ease-out; }
 .metric-card:hover, .metric-card:focus-within { box-shadow: 0 0 0 1px var(--accent); }
-.metric-card--featured { --featured-shadow: 0 0 10px 8px var(--success); box-shadow: var(--featured-shadow); }
+.metric-card--featured { position: relative; isolation: isolate; --featured-shadow: 0 0 10px 8px var(--success); box-shadow: var(--featured-shadow); }
 .metric-card--featured:is(:hover, :focus-within) { box-shadow: 0 0 0 1px var(--accent), var(--featured-shadow); }
-.metric-cover-link { display: block; }
+.metric-card--featured .metric-action::after { content: ''; position: absolute; z-index: 1; inset: 0; border-radius: var(--radius); }
+.metric-card--featured .bookmark { position: relative; z-index: 2; }
 .metric-cover {
   position: relative;
   isolation: isolate;

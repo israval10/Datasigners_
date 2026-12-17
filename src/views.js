@@ -238,10 +238,9 @@ export function metricCard(metric, saved, values = {}, mode = 'card') {
   const featured = metric.id === featuredMetricId
   const href = featured ? escapeHtml(url('/metricas/' + metric.id, values)) : ''
   const featuredClass = featured ? ' metric-card--featured' : ''
-  const artwork = cover(metric, mode)
   const actionLabel = `Más info<span class="sr-only"> sobre ${escapeHtml(metric.title)}</span>`
   return `<article class="metric-card${featuredClass}">
-    ${featured ? `<a class="metric-cover-link" href="${href}" tabindex="-1" aria-hidden="true">${artwork}</a>` : artwork}
+    ${cover(metric, mode)}
     <div class="metric-card__body">
       <div class="metric-card__header">
         <div>
