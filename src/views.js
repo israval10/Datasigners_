@@ -126,7 +126,10 @@ export function homeView() {
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-hero__copy">
         ${mark('hero')}
-        <h1 id="home-title">Visualiza<br><span>la data</span> detrás<br>de tus<br><span>decisiones</span></h1>
+        <div>
+          <h1 id="home-title">Visualiza<br><span>la data</span> detrás<br>de tus<br><span>decisiones</span></h1>
+          <p class="home-hero__subtitle">Conceptos complejos simplificados en patrones visuales que podrás aplicar en tu próximo proyecto.</p>
+        </div>
       </div>
       <div class="home-hero__art" aria-hidden="true">
         ${img('home-hero-background.svg', { className: 'home-hero__background', eager: true })}
@@ -134,10 +137,7 @@ export function homeView() {
       </div>
     </section>
     <section class="explore" aria-labelledby="explore-title">
-      <div class="explore-intro">
-        <p>Conceptos complejos simplificados en patrones visuales que podrás aplicar en tu próximo proyecto.</p>
-        <h2 id="explore-title">Escoge cómo empezar a explorar:</h2>
-      </div>
+      <h2 id="explore-title">Escoge cómo empezar a explorar:</h2>
       ${cards.map(([href, title, description, art], index) => `<article class="explore-row ${index === 1 ? 'explore-row--reverse' : ''}">
         <div class="explore-copy">
           <h3>${title}</h3>
