@@ -8,6 +8,10 @@ const navigation = [
   ['/framework', '¿Cómo usarlas?', 'Framework'],
   ['/roles', '¿Quiénes las usan?', 'Roles'],
 ]
+const contactLinks = [
+  { name: 'LinkedIn', file: 'linkedin.svg', href: 'https://www.linkedin.com/in/israel-valencia/', label: 'Perfil de Israel Valencia en LinkedIn' },
+  { name: 'WhatsApp', file: 'whatsapp.svg', href: 'https://wa.me/51987729841', label: 'Abrir chat con Israel Valencia en WhatsApp' },
+]
 
 const htmlEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, char => htmlEntities[char])
@@ -78,8 +82,8 @@ export function footer() {
             <li><a href="/guardados">Guardados</a></li>
           </ul>
           <ul class="footer-social">
-            ${[['Instagram', 'instagram.svg'], ['LinkedIn', 'linkedin.svg'], ['YouTube', 'youtube.svg']].map(
-              ([name, file]) => `<li>${img(file)} ${name}</li>`
+            ${contactLinks.map(({ name, file, href }) =>
+              `<li><a href="${href}" target="_blank" rel="noopener noreferrer">${img(file)} ${name}</a></li>`
             ).join('')}
           </ul>
         </nav>
@@ -195,6 +199,14 @@ export function homeView() {
         ${img('about-israel-valencia.webp', { className: 'about-project__portrait' })}
         <h3>Israel Valencia</h3>
         <p>Bachiller en Comunicación y creador de Data.signers.</p>
+        <section class="about-project__contact" aria-labelledby="about-contact-title">
+          <h4 id="about-contact-title">Conectemos</h4>
+          <div class="about-project__contact-links">
+            ${contactLinks.map(({ name, file, href, label }) =>
+              `<a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${name}">${img(file)}</a>`
+            ).join('')}
+          </div>
+        </section>
       </div>
     </section>
   </div>`

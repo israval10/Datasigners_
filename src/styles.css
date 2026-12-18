@@ -146,9 +146,9 @@ main:focus { outline: none; }
 .footer-row { display: flex; justify-content: space-between; align-items: start; gap: 32px; }
 .footer-links { display: flex; gap: clamp(28px, 4.8vw, 76px); }
 .footer-links ul { list-style: none; padding: 0; display: grid; align-content: start; gap: 12px; }
-.footer-links a, .footer-social li { font-size: 14px; }
+.footer-links a { font-size: 14px; }
 .footer-links a:hover { text-decoration: underline; }
-.footer-social li { display: flex; align-items: center; gap: 10px; }
+.footer-social a { display: inline-flex; align-items: center; gap: 10px; }
 .footer-social img { width: 20px; }
 .brand--footer { font: 700 clamp(1.55rem, 3.5vw, 3rem)/.88 var(--body); }
 .copyright {
@@ -266,6 +266,20 @@ main:focus { outline: none; }
 .about-project__author { border-inline-start: 1px solid var(--accent); padding-inline-start: clamp(20px, 3vw, 42px); }
 .about-project__portrait { width: min(100%, 168px); aspect-ratio: 512 / 497; margin-bottom: 14px; }
 .about-project__author p { margin-top: 8px; color: var(--muted); }
+.about-project__contact { margin-top: 20px; }
+.about-project__contact h4 { color: var(--accent-light); font-size: 1rem; }
+.about-project__contact-links { display: flex; gap: 10px; margin-top: 10px; }
+.about-project__contact-links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--chrome);
+}
+.about-project__contact-links a:hover { background: var(--canvas); }
+.about-project__contact-links img { width: 21px; height: 21px; }
 
 /* Catálogo y componentes de métrica */
 .catalog { max-width: 1280px; padding-block: 80px 48px; }
@@ -660,7 +674,7 @@ main:focus { outline: none; }
   .footer-row { flex-direction: column-reverse; }
   .footer-links { gap: clamp(18px, 6vw, 48px); }
   .footer-links ul { gap: 8px; }
-  .footer-links a, .footer-social li { font-size: .8rem; }
+  .footer-links a { font-size: .8rem; }
   .footer-social img { width: 16px; }
   .case-list article { gap: 12px; min-height: 0; grid-template-columns: minmax(0, 1fr); }
   .case-list article:nth-child(even) img { order: 0; }
